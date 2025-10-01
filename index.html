@@ -36,7 +36,7 @@
             <canvas id="tetris" width="200" height="400" aria-label="Tetris Game Board" role="application"></canvas>
 
             <aside class="sidebar right">
-                </aside>
+            </aside>
         </main>
     </div>
 
@@ -54,6 +54,8 @@
             <button id="btn-right" class="move-btn">Right ▶</button>
         </div>
     </div>
+
+    <!-- Audio elements -->
     <audio id="gameMusic" loop preload="auto">
         <source src="Music.mp3" type="audio/mpeg">
     </audio>
@@ -66,6 +68,29 @@
         <source src="roar.mp3" type="audio/mpeg">
     </audio>
 
+    <!-- Your main game script -->
     <script type="module" src="tetris.js"></script>
+
+    <!-- Mobile audio unlock script -->
+    <script>
+      const startBtn = document.getElementById("startBtn");
+      const gameMusic = document.getElementById("gameMusic");
+      const clearSound = document.getElementById("clearSound");
+      const roarSound = document.getElementById("roarSound");
+
+      startBtn.addEventListener("click", () => {
+        // Unlock and start background music
+        gameMusic.play().catch(err => {
+          console.log("Audio blocked until user interacts:", err);
+        });
+
+        // Pre‑unlock other sounds so they’ll work later
+        clearSound.play().then(() => clearSound.pause());
+        roarSound.play().then(() => roarSound.pause());
+
+        // TODO: Call your actual game start logic here
+        // e.g., startGame();
+      });
+    </script>
 </body>
 </html>
